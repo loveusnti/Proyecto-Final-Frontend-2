@@ -6,13 +6,12 @@ function App() {
   const [token, setToken] = useState(
     localStorage.getItem('access_token') || localStorage.getItem('token')
   );
-  
+ 
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('user');
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
-  // Estado para controlar la visibilidad del modal de Login
   const [showLoginModal, setShowLoginModal] = useState(false);
 
   const handleLoginSuccess = (newToken, userData) => {
@@ -20,7 +19,7 @@ function App() {
     localStorage.setItem('user', JSON.stringify(userData));
     setToken(newToken);
     setUser(userData);
-    setShowLoginModal(false); // Cerramos el modal al loguearse con éxito
+    setShowLoginModal(false);
   };
 
   const handleLogout = () => {
@@ -33,14 +32,12 @@ function App() {
 
   return (
     <div>
-      {/* Mostramos el catálogo siempre */}
-      <Catalog 
-        currentUser={user} 
-        onLogout={handleLogout} 
-        onOpenLogin={() => setShowLoginModal(true)} 
+      <Catalog
+        currentUser={user}
+        onLogout={handleLogout}
+        onOpenLogin={() => setShowLoginModal(true)}
       />
 
-      {/* Modal flotante de Iniciar Sesión (Solo cuando showLoginModal es true) */}
       {showLoginModal && (
         <div style={{
           position: 'fixed',
@@ -55,7 +52,7 @@ function App() {
           zIndex: 1000
         }}>
           <div style={{ position: 'relative', width: '100%', maxWidth: '400px' }}>
-            <button 
+            <button
               onClick={() => setShowLoginModal(false)}
               style={{
                 position: 'absolute',

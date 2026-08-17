@@ -12,7 +12,6 @@ export default function Login({ onLoginSuccess }) {
     setLoading(true);
 
     try {
-      // Petición al endpoint /api/login/ que retorna token y user real
       const response = await fetch('http://127.0.0.1:8000/api/login/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -22,7 +21,6 @@ export default function Login({ onLoginSuccess }) {
       const data = await response.json();
 
       if (response.ok) {
-        // Guarda en el estado global el token real y la información del usuario de la BD
         onLoginSuccess(data.token, data.user);
       } else {
         setError(data.error || 'Credenciales incorrectas.');
