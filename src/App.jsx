@@ -6,7 +6,7 @@ function App() {
   const [token, setToken] = useState(
     localStorage.getItem('access_token') || localStorage.getItem('token')
   );
- 
+      
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('user');
     return savedUser ? JSON.parse(savedUser) : null;
